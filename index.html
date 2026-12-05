@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Questionário educativo sobre Inteligência Artificial.">
+  <title>Pesquisa sobre Inteligência Artificial</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; padding: 32px 16px;
+      font-family: Arial, Helvetica, sans-serif; color: #f8fafc;
+      background: radial-gradient(circle at top, #243b78 0, #111a3b 42%, #080d20 100%);
+    }
+    .container { width: min(760px, 100%); margin: 0 auto; }
+    header { text-align: center; margin: 12px 0 28px; }
+    .tag {
+      display: inline-block; padding: 7px 12px; border-radius: 30px;
+      background: #263b75; color: #c7d2fe; font-size: 12px;
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(28px, 6vw, 42px); margin-bottom: 12px; }
+    header p { color: #cbd5e1; line-height: 1.6; }
+    .card {
+      background: rgba(15, 23, 50, .94); border: 1px solid #34446f;
+      border-radius: 18px; padding: clamp(20px, 5vw, 34px);
+      box-shadow: 0 20px 55px rgba(0,0,0,.28);
+    }
+    .progress-wrap { margin-bottom: 26px; }
+    .progress-label { display: flex; justify-content: space-between; color: #cbd5e1; font-size: 13px; margin-bottom: 9px; }
+    .progress { height: 8px; border-radius: 20px; background: #263451; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0; background: #818cf8; transition: width .25s; }
+    .field, .question { margin-bottom: 24px; }
+    label, legend { display: block; font-weight: 700; margin-bottom: 10px; }
+    input[type="text"], input[type="number"], textarea {
+      width: 100%; padding: 13px 14px; color: white; background: #101a37;
+      border: 1px solid #425176; border-radius: 10px; font-size: 15px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(129,140,248,.15); }
+    textarea { min-height: 110px; resize: vertical; }
+    fieldset { border: 0; min-width: 0; }
+    .options { display: grid; gap: 10px; }
+    .option {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      border: 1px solid #39496e; border-radius: 10px; cursor: pointer;
+      background: #111d3c; color: #e2e8f0; font-weight: 400;
+    }
+    .option:hover { border-color: #818cf8; background: #19264c; }
+    .option input { accent-color: #818cf8; }
+    .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+    button {
+      border: 0; border-radius: 10px; padding: 13px 20px; cursor: pointer;
+      font-size: 15px; font-weight: 700;
+    }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .primary { background: #818cf8; color: #101633; margin-left: auto; }
+    .secondary { background: #263451; color: #e2e8f0; }
+    .step { display: none; }
+    .step.active { display: block; }
+    .hint { color: #aebbd3; font-size: 13px; margin-top: 8px; line-height: 1.5; }
+    .success { display: none; text-align: center; padding: 22px 4px; }
+    .success h2 { font-size: 28px; margin: 12px 0; }
+    .success p { color: #cbd5e1; line-height: 1.6; }
+    .success .primary { margin: 22px auto 0; }
+    footer { text-align: center; color: #94a3b8; font-size: 12px; margin: 22px 0 8px; }
+    @media (max-width: 480px) {
+      body { padding: 18px 12px; }
+      .actions button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="tag">Pesquisa educativa</span>
+      <h1>O que você sabe sobre IA?</h1>
+      <p>Responda ao questionário e compartilhe sua opinião sobre a Inteligência Artificial.</p>
+    </header>
+
+    <section class="card" aria-label="Questionário sobre inteligência artificial">
+      <div id="formArea">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="stepLabel">Etapa 1 de 4</span>
+            <span id="percent">25%</span>
+          </div>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+
+        <form id="surveyForm">
+          <div class="step active">
+            <div class="field">
+              <label for="nome">Como podemos chamar você?</label>
+              <input id="nome" name="nome" type="text" placeholder="Digite seu nome" required maxlength="70">
+            </div>
+            <div class="field">
+              <label for="idade">Qual é a sua idade?</label>
+              <input id="idade" name="idade" type="number" min="1" max="120" placeholder="Ex.: 16" required>
+            </div>
+            <p class="hint">Suas respostas serão usadas apenas para esta demonstração do questionário.</p>
+          </div>
+
+          <div class="step">
+            <fieldset class="question">
+              <legend>1. Você sabe o que é Inteligência Artificial?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="conhecimento" value="Sim, sei explicar" required> Sim, sei explicar</label>
+                <label class="option"><input type="radio" name="conhecimento" value="Já ouvi falar, mas sei pouco"> Já ouvi falar, mas sei pouco</label>
+                <label class="option"><input type="radio" name="conhecimento" value="Não conheço"> Não conheço</label>
+              </div>
+            </fieldset>
+            <fieldset class="question">
+              <legend>2. Você já utilizou alguma ferramenta de IA?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="uso" value="Sim, frequentemente" required> Sim, frequentemente</label>
+                <label class="option"><input type="radio" name="uso" value="Sim, algumas vezes"> Sim, algumas vezes</label>
+                <label class="option"><input type="radio" name="uso" value="Nunca utilizei"> Nunca utilizei</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="step">
+            <fieldset class="question">
+              <legend>3. Em quais áreas você acha que a IA pode ajudar?</legend>
+              <div class="options">
+                <label class="option"><input type="checkbox" name="areas" value="Educação"> Educação</label>
+                <label class="option"><input type="checkbox" name="areas" value="Saúde"> Saúde</label>
+                <label class="option"><input type="checkbox" name="areas" value="Trabalho"> Trabalho</label>
+                <label class="option"><input type="checkbox" name="areas" value="Entretenimento"> Entretenimento</label>
+                <label class="option"><input type="checkbox" name="areas" value="Todas essas áreas"> Todas essas áreas</label>
+              </div>
+            </fieldset>
+            <fieldset class="question">
+              <legend>4. Você acredita que a IA será importante no futuro?</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="futuro" value="Sim" required> Sim</label>
+                <label class="option"><input type="radio" name="futuro" value="Talvez"> Talvez</label>
+                <label class="option"><input type="radio" name="futuro" value="Não"> Não</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="step">
+            <div class="field">
+              <label for="opiniao">5. Na sua opinião, quais são os benefícios ou riscos da Inteligência Artificial?</label>
+              <textarea id="opiniao" name="opiniao" placeholder="Escreva sua opinião aqui..." required maxlength="1000"></textarea>
+            </div>
+            <div class="field">
+              <label for="sugestao">Quer deixar alguma sugestão ou comentário? (opcional)</label>
+              <textarea id="sugestao" name="sugestao" placeholder="Digite aqui..." maxlength="1000"></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="secondary" id="backBtn" disabled>Voltar</button>
+            <button type="button" class="primary" id="nextBtn">Próxima etapa</button>
+            <button type="submit" class="primary" id="submitBtn" hidden>Enviar respostas</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="success" id="success">
+        <div style="font-size:48px" aria-hidden="true">✓</div>
+        <h2>Obrigado por participar!</h2>
+        <p id="thanksText">Suas respostas foram registradas nesta demonstração.</p>
+        <button type="button" class="primary" id="restartBtn">Responder novamente</button>
+      </div>
+    </section>
+    <footer>Questionário demonstrativo sobre Inteligência Artificial</footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('surveyForm');
+    const steps = [...document.querySelectorAll('.step')];
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const progressBar = document.getElementById('progressBar');
+    const stepLabel = document.getElementById('stepLabel');
+    const percent = document.getElementById('percent');
+    let currentStep = 0;
+
+    function updateStep() {
+      steps.forEach((step, index) => step.classList.toggle('active', index === currentStep));
+      const value = Math.round(((currentStep + 1) / steps.length) * 100);
+      progressBar.style.width = value + '%';
+      stepLabel.textContent = `Etapa ${currentStep + 1} de ${steps.length}`;
+      percent.textContent = value + '%';
+      backBtn.disabled = currentStep === 0;
+      nextBtn.hidden = currentStep === steps.length - 1;
+      submitBtn.hidden = currentStep !== steps.length - 1;
+    }
+
+    function validateCurrentStep() {
+      const fields = [...steps[currentStep].querySelectorAll('input[required], textarea[required]')];
+      for (const field of fields) {
+        if (field.type === 'radio') {
+          const group = form.querySelectorAll(`input[name="${field.name}"]`);
+          if (![...group].some(item => item.checked)) {
+            alert('Selecione uma opção para continuar.');
+            return false;
+          }
+        } else if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (!validateCurrentStep()) return;
+      if (currentStep < steps.length - 1) currentStep++;
+      updateStep();
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (currentStep > 0) currentStep--;
+      updateStep();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!validateCurrentStep()) return;
+
+      const data = new FormData(form);
+      const name = data.get('nome');
+      const answers = {
+        nome: name,
+        idade: data.get('idade'),
+        conhecimento: data.get('conhecimento'),
+        uso: data.get('uso'),
+        areas: data.getAll('areas'),
+        futuro: data.get('futuro'),
+        opiniao: data.get('opiniao'),
+        sugestao: data.get('sugestao')
+      };
+
+      // Demonstração: salva as respostas apenas no armazenamento local deste navegador.
+      const previous = JSON.parse(localStorage.getItem('respostasIA') || '[]');
+      previous.push({ ...answers, enviadoEm: new Date().toISOString() });
+      localStorage.setItem('respostasIA', JSON.stringify(previous));
+
+      document.getElementById('formArea').hidden = true;
+      document.getElementById('success').style.display = 'block';
+      document.getElementById('thanksText').textContent =
+        `Obrigado, ${name}! Suas respostas foram salvas neste navegador.`;
+    });
+
+    document.getElementById('restartBtn').addEventListener('click', () => {
+      form.reset();
+      currentStep = 0;
+      document.getElementById('formArea').hidden = false;
+      document.getElementById('success').style.display = 'none';
+      updateStep();
+    });
+
+    updateStep();
+  </script>
+</body>
+</html>
